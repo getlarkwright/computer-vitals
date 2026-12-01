@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.getlarkwright/computer-vitals",
+  "title": "Computer Vitals",
+  "description": "Why is my computer slow, and is it safe? Read-only checks on your own computer. Plain words.",
+  "version": "0.1.0",
+  "repository": {
+    "url": "https://github.com/getlarkwright/computer-vitals",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "computer-vitals",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

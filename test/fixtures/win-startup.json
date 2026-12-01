@@ -1,0 +1,101 @@
+{
+ "commands": [
+  {
+   "exe": "OneDriveSetup",
+   "name": "OneDriveSetup",
+   "kind": "system"
+  },
+  {
+   "exe": "OneDriveSetup",
+   "name": "OneDriveSetup",
+   "kind": "system"
+  },
+  {
+   "exe": "OneDrive",
+   "name": "OneDrive",
+   "kind": "user"
+  },
+  {
+   "exe": "Spotify",
+   "name": "Spotify",
+   "kind": "user"
+  },
+  {
+   "exe": "steam",
+   "name": "Steam",
+   "kind": "user"
+  },
+  {
+   "exe": "OneDrive",
+   "name": "OneDrive",
+   "kind": "other"
+  },
+  {
+   "exe": "Discord",
+   "name": "Discord",
+   "kind": "other"
+  },
+  {
+   "exe": "chrome",
+   "name": "GoogleChromeAutoLaunch_3CA9013EF4E1A1E9D49FC1791E9B3E17",
+   "kind": "user"
+  },
+  {
+   "exe": "msedge",
+   "name": "MicrosoftEdgeAutoLaunch_8EA1BA94FA6E5D5BBC59CD5863189108",
+   "kind": "user"
+  },
+  {
+   "exe": "BrStMonW",
+   "name": "Printer Status Monitor",
+   "kind": "all"
+  },
+  {
+   "exe": "SecurityHealthSystray",
+   "name": "SecurityHealth",
+   "kind": "all"
+  },
+  {
+   "exe": "RtkAudUService64",
+   "name": "RtkAudUService",
+   "kind": "all"
+  }
+ ],
+ "approved": {
+  "SecurityHealth": 4,
+  "Spotify": 3,
+  "Printer Status Monitor.lnk": 2,
+  "Steam": 6,
+  "MicrosoftEdgeAutoLaunch_8EA1BA94FA6E5D5BBC59CD5863189108": 7
+ },
+ "tasks": [
+  {
+   "state": 2,
+   "pkg": "AppUp.IntelGraphicsExperience_8j3eq9eme6ctt"
+  },
+  {
+   "state": 0,
+   "pkg": "Microsoft.Copilot_8wekyb3d8bbwe"
+  },
+  {
+   "state": 0,
+   "pkg": "Microsoft.SkypeApp_kzf8qxf38zg5c"
+  },
+  {
+   "state": 0,
+   "pkg": "Microsoft.WindowsTerminal_8wekyb3d8bbwe"
+  },
+  {
+   "state": 1,
+   "pkg": "Microsoft.YourPhone_8wekyb3d8bbwe"
+  },
+  {
+   "state": 2,
+   "pkg": "MSTeams_8wekyb3d8bbwe"
+  },
+  {
+   "state": 4,
+   "pkg": "SpotifyAB.SpotifyMusic_zpdnekdrzrea0"
+  }
+ ]
+}

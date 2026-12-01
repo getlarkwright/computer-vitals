@@ -1,0 +1,50 @@
+{
+  "name": "computer-vitals",
+  "version": "0.1.0",
+  "description": "Ask your AI why your computer is slow, what is filling the disk, and whether the computer is safe. Read-only checks on your own computer, explained in plain words. No admin rights, no telemetry, nothing sent to the internet.",
+  "license": "MIT",
+  "author": "Larkwright LLC",
+  "homepage": "https://github.com/getlarkwright/computer-vitals#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/getlarkwright/computer-vitals.git"
+  },
+  "bugs": {
+    "url": "https://github.com/getlarkwright/computer-vitals/issues"
+  },
+  "mcpName": "io.github.getlarkwright/computer-vitals",
+  "type": "module",
+  "bin": {
+    "computer-vitals": "src/index.js"
+  },
+  "main": "src/index.js",
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mcp-server",
+    "slow-computer",
+    "disk-space",
+    "troubleshooting",
+    "diagnostics",
+    "startup-programs",
+    "security-check",
+    "windows",
+    "macos",
+    "claude"
+  ],
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test test/parse.test.mjs test/diagnose.test.mjs test/disk.test.mjs test/startup.test.mjs test/safety.test.mjs test/live.test.mjs"
+  }
+}

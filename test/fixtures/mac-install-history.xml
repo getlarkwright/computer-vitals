@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<array>
+	<dict>
+		<key>date</key>
+		<date>2026-09-08T14:05:33Z</date>
+		<key>displayName</key>
+		<string>macOS Tahoe 26.6.2</string>
+		<key>displayVersion</key>
+		<string>26.6.2</string>
+		<key>processName</key>
+		<string>softwareupdated</string>
+	</dict>
+	<dict>
+		<key>date</key>
+		<date>2026-11-11T11:15:44Z</date>
+		<key>displayName</key>
+		<string>macOS 27.2.1</string>
+		<key>displayVersion</key>
+		<string>27.2.1</string>
+		<key>processName</key>
+		<string>softwareupdated</string>
+	</dict>
+	<dict>
+		<key>contentType</key>
+		<string>config-data</string>
+		<key>date</key>
+		<date>2026-11-21T13:58:03Z</date>
+		<key>displayName</key>
+		<string>XProtectPayloads</string>
+		<key>displayVersion</key>
+		<string>171</string>
+		<key>processName</key>
+		<string>softwareupdated</string>
+	</dict>
+</array>
+</plist>

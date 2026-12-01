@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Dropbox
+GenericName=File Synchronizer
+Exec=dropbox start -i
+X-GNOME-Autostart-enabled=false
+
+[Desktop Action Quit]
+Name=Quit Dropbox

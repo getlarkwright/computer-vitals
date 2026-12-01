@@ -1,0 +1,227 @@
+{
+ "os": {
+  "commitLimitKb": 17362172,
+  "build": "26200",
+  "caption": "Microsoft Windows 11 Pro",
+  "boot": "2026-11-24T01:09:12.5000000Z",
+  "freeKb": 8736732,
+  "commitFreeKb": 8718008,
+  "totalKb": 16313596
+ },
+ "restartUpdate": false,
+ "diskBusy": 3,
+ "fastStartup": 1,
+ "model": "Laptop",
+ "battery": {
+  "status": 2,
+  "full": 50000,
+  "percent": 58,
+  "cycles": 106,
+  "present": true
+ },
+ "drives": {
+  "status": "OK",
+  "index": 0
+ },
+ "power": {
+  "scheme": "381b4222-f694-41f0-9685-ff5bb260df2e",
+  "overlayDc": "00000000-0000-0000-0000-000000000000",
+  "overlayAc": "ded574b5-45a0-4f42-8737-46345c09c238"
+ },
+ "disks": {
+  "media": 4,
+  "health": 0,
+  "id": "0",
+  "bus": 17
+ },
+ "energySaver": "Disabled",
+ "sysDisk": 0,
+ "procs": [
+  {
+   "n": "System",
+   "c": 0.9,
+   "m": 20971.52
+  },
+  {
+   "n": "Secure System",
+   "c": 0,
+   "m": 57671680
+  },
+  {
+   "n": "Registry",
+   "c": 0,
+   "m": 4194304
+  },
+  {
+   "n": "smss",
+   "c": 0,
+   "m": 209715.2
+  },
+  {
+   "n": "csrss",
+   "c": 0,
+   "m": 1048576
+  },
+  {
+   "n": "csrss#1",
+   "c": 0.9,
+   "m": 1048576
+  },
+  {
+   "n": "wininit",
+   "c": 0,
+   "m": 1048576
+  },
+  {
+   "n": "services",
+   "c": 0,
+   "m": 5242880
+  },
+  {
+   "n": "lsass",
+   "c": 0,
+   "m": 8388608
+  },
+  {
+   "n": "svchost",
+   "c": 0,
+   "m": 13631488
+  },
+  {
+   "n": "svchost#1",
+   "c": 0.9,
+   "m": 18874368
+  },
+  {
+   "n": "svchost#2",
+   "c": 0,
+   "m": 41943040
+  },
+  {
+   "n": "svchost#48",
+   "c": 2.7,
+   "m": 13631488
+  },
+  {
+   "n": "dwm",
+   "c": 0.4,
+   "m": 98566144
+  },
+  {
+   "n": "explorer",
+   "c": 0,
+   "m": 83886080
+  },
+  {
+   "n": "Memory Compression",
+   "c": 0,
+   "m": 224395264
+  },
+  {
+   "n": "MsMpEng",
+   "c": 0,
+   "m": 229638144
+  },
+  {
+   "n": "NisSrv",
+   "c": 0,
+   "m": 4194304
+  },
+  {
+   "n": "SearchIndexer",
+   "c": 0,
+   "m": 12582912
+  },
+  {
+   "n": "WmiPrvSE",
+   "c": 0,
+   "m": 40894464
+  },
+  {
+   "n": "WmiPrvSE#2",
+   "c": 6.4,
+   "m": 7340032
+  },
+  {
+   "n": "chrome",
+   "c": 1.8,
+   "m": 125829120
+  },
+  {
+   "n": "chrome#1",
+   "c": 0,
+   "m": 27262976
+  },
+  {
+   "n": "chrome#2",
+   "c": 0,
+   "m": 109051904
+  },
+  {
+   "n": "chrome#9",
+   "c": 0,
+   "m": 235929600
+  },
+  {
+   "n": "chrome#13",
+   "c": 0,
+   "m": 33554432
+  },
+  {
+   "n": "msedge",
+   "c": 0,
+   "m": 31457280
+  },
+  {
+   "n": "msedge#2",
+   "c": 0,
+   "m": 35651584
+  },
+  {
+   "n": "msedgewebview2#5",
+   "c": 0,
+   "m": 29360128
+  },
+  {
+   "n": "OneDrive",
+   "c": 0,
+   "m": 23068672
+  },
+  {
+   "n": "ms-teams",
+   "c": 0.3,
+   "m": 188743680
+  },
+  {
+   "n": "Spotify",
+   "c": 0,
+   "m": 100663296
+  },
+  {
+   "n": "StartMenuExperienceHost",
+   "c": 0,
+   "m": 55574528
+  },
+  {
+   "n": "SearchHost",
+   "c": 0,
+   "m": 37748736
+  },
+  {
+   "n": "RuntimeBroker",
+   "c": 0,
+   "m": 9437184
+  },
+  {
+   "n": "conhost",
+   "c": 0,
+   "m": 6291456
+  },
+  {
+   "n": "Caf\u00e9Notes",
+   "c": 0,
+   "m": 15728640
+  }
+ ],
+ "restartServicing": false
+}

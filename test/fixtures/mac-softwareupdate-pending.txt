@@ -1,0 +1,93 @@
+{
+    AutoInstallProductKeys =     (
+        "082-83364"
+    );
+    AutomaticDownload = 1;
+    AutomaticallyInstallMacOSUpdates = 0;
+    ConfigDataInstall = 1;
+    CriticalUpdateInstall = 1;
+    DDMPersistedErrorKey =     {
+    };
+    FirstInstallTonightDateDictionary =     {
+        "MSU_UPDATE_25D771280a_full_26.3.1_rsr" = "2026-03-20 19:11:20 +0000";
+        "MSU_UPDATE_25D771280a_patch_26.3.1_rsr" = "2026-03-18 13:51:48 +0000";
+        "MSU_UPDATE_25E253_patch_26.4.1_minor" = "2026-04-10 17:18:38 +0000";
+        "MSU_UPDATE_25F80_patch_26.5.1_minor" = "2026-06-02 20:20:45 +0000";
+        "MSU_UPDATE_25F84_patch_26.5.2_minor" = "2026-07-09 18:47:03 +0000";
+        "MSU_UPDATE_25G83_patch_26.6.2_minor" = "2026-08-29 18:09:50 +0000";
+    };
+    FirstOfferDateDictionary =     {
+        "MSU_UPDATE_24G325_patch_15.7.2_minor" = "2025-12-01 15:41:41 +0000";
+        "MSU_UPDATE_25B78_patch_26.1_major" = "2025-12-01 15:41:41 +0000";
+        "MSU_UPDATE_25C56_patch_26.2_minor" = "2025-12-13 15:48:23 +0000";
+        "MSU_UPDATE_25D125_patch_26.3_minor" = "2026-02-11 19:42:28 +0000";
+        "MSU_UPDATE_25D2128_patch_26.3.1_minor" = "2026-03-04 19:58:52 +0000";
+        "MSU_UPDATE_25D771280a_full_26.3.1_rsr" = "2026-03-19 17:22:22 +0000";
+        "MSU_UPDATE_25D771280a_patch_26.3.1_rsr" = "2026-03-18 09:37:18 +0000";
+        "MSU_UPDATE_25E246_patch_26.4_minor" = "2026-03-24 18:11:20 +0000";
+        "MSU_UPDATE_25E253_patch_26.4.1_minor" = "2026-04-09 18:00:00 +0000";
+        "MSU_UPDATE_25F71_patch_26.5_minor" = "2026-05-11 17:09:22 +0000";
+        "MSU_UPDATE_25F80_patch_26.5.1_minor" = "2026-06-01 18:15:34 +0000";
+        "MSU_UPDATE_25F84_patch_26.5.2_minor" = "2026-06-29 19:47:06 +0000";
+        "MSU_UPDATE_25G229_patch_26.7_minor" = "2026-09-14 23:25:39 +0000";
+        "MSU_UPDATE_25G241_patch_26.7.1_minor" = "2026-09-28 20:09:05 +0000";
+        "MSU_UPDATE_25G332_patch_26.7.2_minor" = "2026-10-26 22:20:48 +0000";
+        "MSU_UPDATE_25G342_patch_26.7.3_minor" = "2026-11-10 12:26:18 +0000";
+        "MSU_UPDATE_25G72_patch_26.6_minor" = "2026-07-27 19:12:16 +0000";
+        "MSU_UPDATE_25G76_patch_26.6.1_minor" = "2026-08-06 17:53:42 +0000";
+        "MSU_UPDATE_25G83_patch_26.6.2_minor" = "2026-08-17 18:35:42 +0000";
+        "MSU_UPDATE_26A428_patch_27.0_major" = "2026-09-14 23:25:39 +0000";
+        "MSU_UPDATE_26A434_patch_27.0.1_major" = "2026-09-28 20:09:05 +0000";
+        "MSU_UPDATE_26B123_patch_27.2_major" = "2026-10-26 22:20:48 +0000";
+        "MSU_UPDATE_26B131_patch_27.2.1_major" = "2026-11-09 18:44:10 +0000";
+    };
+    InstallDateDictionary =     {
+        25C56 = "2025-12-13 17:22:40 +0000";
+        25D125 = "2026-02-12 22:42:31 +0000";
+        25D2128 = "2026-03-05 14:42:16 +0000";
+        25D771280a = "2026-03-19 16:46:23 +0000";
+        25E246 = "2026-03-25 17:59:53 +0000";
+        25E253 = "2026-04-11 03:13:55 +0000";
+        25F71 = "2026-05-14 01:57:50 +0000";
+        25F80 = "2026-06-03 17:36:48 +0000";
+        25F84 = "2026-07-10 23:23:54 +0000";
+        25G83 = "2026-09-08 14:05:33 +0000";
+        26B131 = "2026-11-11 11:15:44 +0000";
+    };
+    LastAttemptBuildVersion = "27.2.1 (26B131)";
+    LastAttemptSystemVersion = "27.2.1 (26B131)";
+    LastBackgroundSuccessfulDate = "2026-12-01 01:57:54 +0000";
+    LastBootBaseBuildVersion = 26B131;
+    LastCollectedLoginCredentialDate = "2026-11-11 10:46:36 +0000";
+    LastExecutedMSUBackgroundActionDate = "2026-12-01 01:57:54 +0000";
+    LastFullSuccessfulDate = "2026-12-01 01:57:48 +0000";
+    LastLoginWindowHarvestDate = "2026-09-07 14:26:30 +0000";
+    LastLoginWindowHarvestMethod = ReqAuto;
+    LastRecommendedMajorOSBundleIdentifier = "";
+    LastResultCode = 2;
+    LastSessionSuccessful = 1;
+    LastSuccessfulBackgroundMSUScanDate = "2026-11-11 06:41:00 +0000";
+    LastSuccessfulDate = "2026-12-01 01:57:48 +0000";
+    LastSuccessfulMSUScanDate = "2026-12-01 01:57:54 +0000";
+    OneTimeForceScanEnabled = 1;
+    PostSuccessfulMinorUpdatePostLogOutNotification = 0;
+    PrimaryLanguages =     (
+        "en-US",
+        en
+    );
+    RecommendedUpdates =     (
+                {
+            "Display Name" = "macOS Golden Gate 27.2.1";
+            "Display Version" = "27.2.1";
+            Identifier = "MSU_UPDATE_26B131_patch_27.2.1_minor";
+            "Product Key" = "MSU_UPDATE_26B131_patch_27.2.1_minor";
+        },
+                {
+            "Display Name" = "Command Line Tools for Xcode";
+            "Display Version" = "27.2";
+            Identifier = "Command Line Tools for Xcode-27.2";
+            "Product Key" = "082-90000";
+        }
+    );
+    SplatEnabled = 1;
+}

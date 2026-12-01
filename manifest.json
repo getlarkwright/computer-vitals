@@ -1,0 +1,60 @@
+{
+  "manifest_version": "0.3",
+  "name": "computer-vitals",
+  "display_name": "Computer Vitals",
+  "version": "0.1.0",
+  "description": "Ask why your computer is slow, what is filling the disk, and whether it is safe. Read-only checks, explained in plain words.",
+  "long_description": "Ask Claude \"why is my computer slow?\" and get a real answer. Computer Vitals takes a few quick, read-only readings on your own computer and says what is holding it back: a disk that is nearly full or failing, memory that has run out, one program hogging the processor, background work such as a virus scan or an update, heat, a battery-saving mode, an overdue restart, or too many programs starting by themselves. Then it says what to do about it.\n\nIt can also show what is using your disk space, list what starts with the computer, and check the basic safety settings: firewall, disk encryption, whether this version of Windows or macOS still gets security updates, antivirus, backup and remote access.\n\nIt changes no settings, deletes nothing, needs no admin password, sends no telemetry and contacts nothing on the internet. File names are shared only when you ask for the biggest files in one folder.",
+  "author": {
+    "name": "Larkwright LLC",
+    "url": "https://github.com/getlarkwright"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/getlarkwright/computer-vitals"
+  },
+  "homepage": "https://github.com/getlarkwright/computer-vitals",
+  "documentation": "https://github.com/getlarkwright/computer-vitals#readme",
+  "support": "https://github.com/getlarkwright/computer-vitals/issues",
+  "icon": "assets/icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "src/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/src/index.js"],
+      "env": {}
+    }
+  },
+  "tools": [
+    {
+      "name": "check_computer",
+      "description": "Find out why this computer is slow: processor, memory, disk, heat, battery-saving modes, restarts and startup programs, with one verdict and what to do."
+    },
+    {
+      "name": "check_disk",
+      "description": "What is using the disk space? Free space on each drive and the size of your standard folders. Sizes only, no file names."
+    },
+    {
+      "name": "find_large_files",
+      "description": "The 15 biggest files in one standard folder you name, such as Downloads. This shares those file names with the AI app."
+    },
+    {
+      "name": "check_startup",
+      "description": "What starts by itself with the computer, what the well-known entries are for, and where to turn one off."
+    },
+    {
+      "name": "check_safety",
+      "description": "Is my computer safe? Firewall, disk encryption, security updates, antivirus, login, backup and remote access. A settings check, not a virus scan."
+    }
+  ],
+  "tools_generated": false,
+  "keywords": ["slow computer", "disk space", "troubleshooting", "startup programs", "security", "windows", "mac", "diagnostics"],
+  "license": "MIT",
+  "compatibility": {
+    "platforms": ["darwin", "win32", "linux"],
+    "runtimes": {
+      "node": ">=20.0.0"
+    }
+  }
+}

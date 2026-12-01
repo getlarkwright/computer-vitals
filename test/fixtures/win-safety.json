@@ -1,0 +1,50 @@
+{
+ "sharedFolders": 0,
+ "defender": {
+  "realtime": true,
+  "signatureAgeDays": 0,
+  "enabled": true
+ },
+ "pausedUntil": "",
+ "lastUpdate": "2026-11-12",
+ "noAutoUpdate": 0,
+ "networkCategory": 0,
+ "backup": {
+  "oneDrive": true,
+  "iCloudDrive": false,
+  "documentsInOneDrive": false,
+  "dropbox": false
+ },
+ "autoLogon": "",
+ "remoteDesktop": 0,
+ "firewallProducts": {
+  "state": 262144,
+  "name": "McAfee"
+ },
+ "version": {
+  "ubr": 9974,
+  "edition": "Professional",
+  "build": "26200",
+  "display": "25H2",
+  "type": "Client"
+ },
+ "antivirus": [
+  {
+   "state": 397568,
+   "name": "Windows Defender"
+  },
+  {
+   "state": 3424256,
+   "name": "McAfee"
+  }
+ ],
+ "firewall": {
+  "private": 1,
+  "domain": 1,
+  "public": 1
+ },
+ "uac": 1,
+ "sshServer": true,
+ "laptop": true,
+ "bitlocker": 0
+}

@@ -1,0 +1,7 @@
+25 30 0:23 / /sys rw,nosuid,nodev,noexec,relatime shared:7 - sysfs sysfs rw
+26 30 0:24 / /proc rw,nosuid,nodev,noexec,relatime shared:13 - proc proc rw
+29 30 0:26 / /run rw,nosuid,nodev,noexec,relatime shared:5 - tmpfs tmpfs rw,size=6567332k,nr_inodes=8209165,mode=755,inode64
+30 1 8:2 / / rw,relatime shared:1 - ext4 /dev/sda2 rw
+95 30 8:1 / /boot/efi rw,relatime shared:40 - vfat /dev/sda1 rw,fmask=0077,dmask=0077,codepage=437,iocharset=iso8859-1,shortname=mixed,errors=remount-ro
+96 30 7:3 / /snap/core22/1722 ro,nodev,relatime shared:42 - squashfs /dev/loop3 ro,errors=continue
+120 30 8:17 / /media/someone/My\040Passport rw,nosuid,nodev,relatime shared:60 - exfat /dev/sdb1 rw,uid=1000,gid=1000

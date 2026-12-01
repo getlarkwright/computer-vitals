@@ -1,0 +1,20 @@
+    1   0.4  18112 /sbin/launchd
+  605  28.9  62672 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer
+  857   2.2  29392 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+ 9050  12.6  18192 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared
+ 1329  15.3  22448 /System/Library/ExtensionKit/Extensions/WallpaperAerialsExtension.appex/Contents/MacOS/WallpaperAerialsExtension
+  573   3.1   7504 /usr/libexec/opendirectoryd
+    0   6.0   4096 kernel_task
+ 3592   1.0 244352 /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
+ 4625   0.0 134480 /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157/Helpers/Google Chrome Helper (Renderer).app/Contents/MacOS/Google Chrome Helper (Renderer)
+ 4739   0.1  89328 /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157/Helpers/Google Chrome Helper (GPU).app/Contents/MacOS/Google Chrome Helper (GPU)
+ 3594   0.9 167776 /Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge
+ 8975   0.6 116208 /Applications/Claude.app/Contents/MacOS/Claude
+ 9022   0.7 745328 /Applications/Claude.app/Contents/Frameworks/Claude Helper (Renderer).app/Contents/MacOS/Claude Helper (Renderer)
+ 9069   0.0 215952 /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/icloudmailagent
+  411   0.2  30224 /System/Library/CoreServices/Finder.app/Contents/MacOS/Finder
+  412   0.1  21024 /System/Library/CoreServices/ControlCenter.app/Contents/MacOS/ControlCenter
+  620   0.3  41200 /System/Applications/Mail.app/Contents/MacOS/Mail
+ 9073   4.9  17072 sshd-session: someone [postauth]
+ 9074   1.8   2368 bash
+ 9075   0.0   1500 /bin/ps

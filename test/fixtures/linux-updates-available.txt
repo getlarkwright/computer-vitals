@@ -1,0 +1,7 @@
+
+Expanded Security Maintenance for Applications is enabled.
+
+54 updates can be applied immediately.
+1 of these updates is a standard security update.
+To see these additional updates run: apt list --upgradable
+
