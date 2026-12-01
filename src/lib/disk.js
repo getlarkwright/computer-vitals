@@ -146,7 +146,10 @@ function macDrives() {
         continue;
       }
       const space = driveSpace(p);
-      if (space) out.push({ label: `Other drive ${(other += 1)}`, system: false, ...space });
+      // Volumes that share the startup disk's space (Recovery, and other parts of the same APFS
+      // container) show the same size and free space; they are not another drive.
+      const sameContainer = main && space && space.total === main.total && Math.abs(space.free - main.free) <= main.total * 0.001;
+      if (space && !sameContainer) out.push({ label: `Other drive ${(other += 1)}`, system: false, ...space });
     }
   } catch {
     /* no /Volumes */
