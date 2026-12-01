@@ -7,6 +7,7 @@ import path from "node:path";
 import { readText } from "./run.js";
 import { runWinScript, arr } from "./win.js";
 import { parseDesktopEntry } from "./parse.js";
+import { cleanText } from "./text.js";
 
 const PLATFORM = process.platform;
 
@@ -70,10 +71,12 @@ export const optionalCount = (items) => (items || []).filter((x) => x.enabled &&
 
 /** A display name and advice for one startup entry. */
 export function describe(rawName) {
-  const cleaned = String(rawName || "")
-    .replace(/_[0-9A-F]{16,}$/i, "")
-    .replace(/\.(lnk|exe|desktop|plist)$/i, "")
-    .trim();
+  const cleaned = cleanText(
+    String(rawName || "")
+      .replace(/_[0-9A-F]{16,}$/i, "")
+      .replace(/\.(lnk|exe|desktop|plist)$/i, ""),
+    60,
+  );
   const key = cleaned.toLowerCase();
   for (const [re, title, advice] of KNOWN) if (re.test(key)) return { name: title || splitCaps(cleaned), advice, titled: Boolean(title) };
   return { name: splitCaps(cleaned) || "unnamed", advice: null, titled: false };

@@ -45,6 +45,6 @@
   },
   "scripts": {
     "start": "node src/index.js",
-    "test": "node --test test/parse.test.mjs test/diagnose.test.mjs test/disk.test.mjs test/startup.test.mjs test/safety.test.mjs test/live.test.mjs"
+    "test": "node --test test/parse.test.mjs test/diagnose.test.mjs test/disk.test.mjs test/startup.test.mjs test/safety.test.mjs test/text.test.mjs test/live.test.mjs"
   }
 }

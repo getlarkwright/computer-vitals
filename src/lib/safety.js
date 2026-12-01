@@ -24,6 +24,7 @@ import {
   parseTimeMachine,
 } from "./parse.js";
 import { linuxDevice } from "./gather.js";
+import { cleanText } from "./text.js";
 
 const PLATFORM = process.platform;
 export const SUPPORT = JSON.parse(fs.readFileSync(new URL("../data/os-support.json", import.meta.url), "utf8"));
@@ -103,7 +104,7 @@ export function normalizeWinSafety(j, { support = SUPPORT, today = iso(Date.now(
   const paused = j.pausedUntil && Date.parse(j.pausedUntil) > Date.parse(today) ? String(j.pausedUntil).slice(0, 10) : null;
   f.updates = { lastInstall: j.lastUpdate || null, daysSince: daysSince(j.lastUpdate, today), pausedUntil: paused, autoOff: j.noAutoUpdate === 1, pending: [] };
 
-  const av = arr(j.antivirus).map((p) => ({ name: p.name, ...productState(p.state) }));
+  const av = arr(j.antivirus).map((p) => ({ name: cleanText(p.name, 48) || "an antivirus program", ...productState(p.state) }));
   f.malware = { known: j.antivirus !== null && j.antivirus !== undefined, products: av, defender: j.defender || null };
 
   f.login = { autoLogin: j.autoLogon === null || j.autoLogon === undefined ? null : String(j.autoLogon) === "1", screenLock: null };
@@ -224,7 +225,7 @@ async function linuxSafety(today) {
     platform: "linux",
     today,
     laptop,
-    osName: rel.PRETTY_NAME || "Linux",
+    osName: cleanText(rel.PRETTY_NAME, 48) || "Linux",
     firewall: { on: ufw || firewalld ? true : null, other: null, linux: true },
     encryption: { state: root.disk ? (root.encrypted ? "on" : "off") : null, name: "Disk encryption (LUKS)" },
     support: linuxSupport(rel, csv, today),
@@ -332,7 +333,7 @@ export function assess(f, { support = SUPPORT } = {}) {
   const u = f.updates || {};
   const where = mac ? "System Settings > General > Software Update" : win ? "Settings > Windows Update" : "open your system's updater (on Ubuntu: Software Updater, or run sudo apt upgrade)";
   if (u.pending?.length) {
-    add("warning", "updates", `Updates are waiting to be installed: ${u.pending.slice(0, 4).join(", ")}${u.pending.length > 4 ? ` and ${u.pending.length - 4} more` : ""}.`);
+    add("warning", "updates", `Updates are waiting to be installed: ${u.pending.slice(0, 4).map((x) => cleanText(x, 60)).join(", ")}${u.pending.length > 4 ? ` and ${u.pending.length - 4} more` : ""}.`);
     step(`Install the waiting updates: ${where}.`);
   }
   if (u.pausedUntil) {

@@ -3,6 +3,8 @@
 // by itself, and what to do. Pure: no system calls here.
 import path from "node:path";
 
+import { cleanText } from "./text.js";
+
 // kind: scan, update, index, sync and backup are work that ends by itself.
 const TEMPORARY = new Set(["scan", "update", "index", "sync", "backup"]);
 export const isTemporary = (kind) => TEMPORARY.has(kind);
@@ -158,7 +160,7 @@ export function identify(platform, raw) {
     const hit = t.get(key);
     if (hit) return { name: hit.title, kind: hit.kind, note: hit.note };
     if (WINDOWS_BACKGROUND.has(key)) return { name: WINDOWS_BACKGROUND_INFO.title, kind: "system", note: WINDOWS_BACKGROUND_INFO.note };
-    return { name: base || "unknown", kind: "app", note: null };
+    return { name: cleanText(base, 48) || "unknown", kind: "app", note: null };
   }
   if (platform === "darwin") {
     const comm = String(raw.name || "");
@@ -168,7 +170,7 @@ export function identify(platform, raw) {
     const isApp = /\/([^/]+)\.app\//.test(comm);
     const underSystemLibrary = comm.startsWith("/System/Library/");
     if ((!isApp && MAC_SYSTEM_PATH.test(comm)) || (isApp && underSystemLibrary)) return { name: MAC_BACKGROUND_INFO.title, kind: "system", note: MAC_BACKGROUND_INFO.note };
-    return { name: name || "unknown", kind: "app", note: null };
+    return { name: cleanText(name, 48) || "unknown", kind: "app", note: null };
   }
   const name = String(raw.name || "").trim().replace(/\.exe$/i, "");
   const key = name.toLowerCase();
@@ -176,7 +178,7 @@ export function identify(platform, raw) {
   if (hit) return { name: hit.title, kind: hit.kind, note: hit.note };
   if (raw.kernel) return { name: LINUX_KERNEL_INFO.title, kind: "system", note: LINUX_KERNEL_INFO.note };
   if (LINUX_BACKGROUND.test(key)) return { name: LINUX_BACKGROUND_INFO.title, kind: "system", note: LINUX_BACKGROUND_INFO.note };
-  return { name: name || "unknown", kind: "app", note: null };
+  return { name: cleanText(name, 48) || "unknown", kind: "app", note: null };
 }
 
 /**

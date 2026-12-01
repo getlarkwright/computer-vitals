@@ -31,7 +31,7 @@ For a slow *internet connection*, see its sibling, [Home Net Doctor](https://git
 
 ## What you get back
 
-An example: a Windows laptop with 8 GB of memory and a lot of browser tabs open.
+An example (made up for this page): a Windows laptop with 8 GB of memory and a lot of browser tabs open.
 
 ```text
 Verdict: The computer has run out of memory: more is open than it has room for.
@@ -118,6 +118,9 @@ It works on Windows, macOS and Linux.
   name the programs that are running or starting, because that is the point. `check_disk` reports sizes
   of standard folders only. File names appear only in `find_large_files`, and only for one folder picked
   from a fixed list. No tool accepts a folder path.
+- **Names stay names.** Program, file and product names are cut to one short line before they go into a
+  report, so a downloaded file or an installed program can't slip a paragraph of text into what your
+  assistant reads.
 - **No shell.** It starts a few built-in system programs from fixed locations with fixed arguments. On
   Windows these are four short PowerShell scripts in [`src/win`](src/win) that only read and take no
   input. They are passed as plain text, not as an encoded command, so anyone can see what runs.

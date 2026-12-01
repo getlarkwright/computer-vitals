@@ -10,6 +10,7 @@ import { runWinScript, arr } from "./win.js";
 import { parseMountinfo } from "./parse.js";
 import { driveSpace } from "./gather.js";
 import { diskSize } from "./units.js";
+import { cleanText } from "./text.js";
 
 const PLATFORM = process.platform;
 const YEAR_MS = 365 * 24 * 3600 * 1000;
@@ -328,7 +329,7 @@ export function renderLargeFiles(r) {
   const size = (b) => diskSize(b, r.platform);
   const lines = [head, ""];
   r.top.forEach((f, i) => {
-    lines.push(`${String(i + 1).padStart(2)}. ${size(f.bytes).padStart(8)}  ${shorten(f.rel)}${f.bundle ? " (a library or package: one item)" : ""}, last changed ${age(f.mtimeMs)}`);
+    lines.push(`${String(i + 1).padStart(2)}. ${size(f.bytes).padStart(8)}  ${shorten(cleanText(f.rel, 400))}${f.bundle ? " (a library or package: one item)" : ""}, last changed ${age(f.mtimeMs)}`);
   });
   const sum = r.top.reduce((a, f) => a + f.bytes, 0);
   lines.push("", `These ${r.top.length} take ${size(sum)} of the ${r.partial ? "at least " : ""}${size(r.bytes)} in ${r.label} (${r.files.toLocaleString("en-US")} files).`);

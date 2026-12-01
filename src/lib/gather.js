@@ -5,6 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 import { run, readText } from "./run.js";
+import { cleanText } from "./text.js";
 import { runWinScript, arr } from "./win.js";
 import {
   parseMeminfo,
@@ -210,7 +211,7 @@ async function linuxFacts() {
   const rel = parseOsRelease(readText("/etc/os-release") || readText("/usr/lib/os-release"));
   const profile = (readText("/sys/firmware/acpi/platform_profile") || "").trim();
   return {
-    osName: rel.PRETTY_NAME || "Linux",
+    osName: cleanText(rel.PRETTY_NAME, 48) || "Linux",
     procs,
     memory: mem
       ? { total: mem.total, available: mem.available, swapTotal: mem.swapTotal, swapUsed: mem.swapTotal - mem.swapFree, waitPct: psi ? psi.some10 : null, pressure: null, commitPct: null }
@@ -284,7 +285,7 @@ export function normalizeWinComputer(j, systemDrive = process.env.SystemDrive ||
   const onBattery = b?.present ? b.status === 1 : null;
   const overlay = onBattery ? j.power?.overlayDc : j.power?.overlayAc;
   return {
-    osName: String(o.caption || "Windows").replace(/^Microsoft\s+/, "").trim(),
+    osName: cleanText(String(o.caption || "Windows").replace(/^Microsoft\s+/, ""), 48) || "Windows",
     procs: arr(j.procs).map((p) => ({ name: p.n, cpu: p.c, mem: p.m })),
     memory: total
       ? { total, available: Number.isFinite(o.freeKb) ? o.freeKb * 1024 : null, swapTotal: null, swapUsed: null, waitPct: null, pressure: null, commitPct }
