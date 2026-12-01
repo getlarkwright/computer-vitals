@@ -4,9 +4,10 @@
     "sources": [
       "https://learn.microsoft.com/en-us/lifecycle/products/windows-11-home-and-pro",
       "https://learn.microsoft.com/en-us/lifecycle/products/windows-10-home-and-pro",
-      "https://support.microsoft.com/en-us/windows/windows-10-consumer-extended-security-updates-esu-program-33e17de9-36b3-43bb-874d-6c53d2e4bf42"
+      "https://www.microsoft.com/windows/extended-security-updates",
+      "https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information"
     ],
-    "note": "End dates for the Home and Pro editions. Work and school editions (Enterprise, Education) have different dates and are not judged.",
+    "note": "End dates for the Home and Pro editions. Work and school editions (Enterprise, Education) have different dates and are not judged. For 26H2 the lifecycle page works out to 2028-10-09 while the release-health pages say 2028-10-10; the release-health date is used.",
     "windows10End": "2025-10-14",
     "windows10ExtendedEnd": "2027-10-12",
     "windows11": {
@@ -16,7 +17,7 @@
       "24H2": "2026-10-13",
       "25H2": "2027-10-12",
       "26H1": "2028-03-14",
-      "26H2": "2028-10-09"
+      "26H2": "2028-10-10"
     }
   },
   "macos": {

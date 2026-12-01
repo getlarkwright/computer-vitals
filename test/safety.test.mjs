@@ -55,7 +55,7 @@ test("Windows versions against Microsoft's dates", () => {
   assert.match(texts(old11, "problem"), /This version of Windows 11 \(24H2\) stopped getting security updates in October 2026\. A newer version is free\./);
   assert.ok(assess(old11).steps.some((s) => /Settings > Windows Update/.test(s)));
 
-  assert.equal(win({ version: { display: "26H2", build: "28000", edition: "Core", type: "Client" } }).support.until, "2028-10-09");
+  assert.equal(win({ version: { display: "26H2", build: "28000", edition: "Core", type: "Client" } }).support.until, "2028-10-10");
   assert.equal(win({ version: { display: "27H2", build: "29000", edition: "Core", type: "Client" } }).support.newerThanTable, true);
   assert.equal(win({ version: { display: "25H2", build: "26200", edition: "Enterprise", type: "Client" } }).support.state, "unjudged");
   assert.equal(win({ version: { display: "24H2", build: "26100", edition: "ServerStandard", type: "Server" } }).support.state, "unjudged");
@@ -168,7 +168,7 @@ test("the bundled dates are well formed and carry their own date and sources", (
   const ends = Object.values(w.windows11);
   assert.ok(ends.every((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)));
   assert.deepEqual([...ends].sort(), ends, "versions are listed oldest first, which the code relies on");
-  assert.ok(w.sources.every((u) => u.startsWith("https://learn.microsoft.com/") || u.startsWith("https://support.microsoft.com/")));
+  assert.ok(w.sources.every((u) => /^https:\/\/(learn|support|www)\.microsoft\.com\//.test(u)), "Microsoft's own pages only");
   assert.ok(SUPPORT.macos.sources.every((u) => u.startsWith("https://support.apple.com/")));
   assert.ok(Object.entries(SUPPORT.macos.supported).every(([major, row]) => row.latest.startsWith(`${major}.`)));
   assert.equal(monthYear("2027-10-12"), "October 2027");
