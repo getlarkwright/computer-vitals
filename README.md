@@ -1,5 +1,7 @@
 # Computer Vitals
 
+[![getlarkwright/computer-vitals MCP server](https://glama.ai/mcp/servers/getlarkwright/computer-vitals/badges/score.svg)](https://glama.ai/mcp/servers/getlarkwright/computer-vitals)
+
 Ask your AI assistant "why is my computer slow?" and get a real answer.
 
 Computer Vitals is an [MCP](https://modelcontextprotocol.io) server. It takes a few quick readings on
