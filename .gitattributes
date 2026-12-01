@@ -1,0 +1,2 @@
+# Recorded program output is kept exactly as recorded on every system (no line-ending changes).
+test/fixtures/** -text

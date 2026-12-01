@@ -101,7 +101,7 @@ export function parseOsRelease(text) {
  * Returns { eol, eolEsm } as YYYY-MM-DD strings (or null), or null when the version is not listed.
  */
 export function parseDistroCsv(text, versionId) {
-  const lines = String(text || "").split("\n").filter(Boolean);
+  const lines = String(text || "").split(/\r?\n/).filter(Boolean);
   if (lines.length < 2 || !versionId) return null;
   const head = lines[0].split(",");
   const col = (name) => head.indexOf(name);
