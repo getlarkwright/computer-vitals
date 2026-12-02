@@ -38,7 +38,8 @@ jobs:
       # every command runs again as a throwaway standard user, signed in the way a person is.
       - name: The same commands as a standard (non-admin) Windows user
         if: runner.os == 'Windows' && matrix.node == '24'
-        run: powershell -NoProfile -ExecutionPolicy Bypass -File scripts/ci-standard-user.ps1 -Commands 'check|disk|files downloads|startup|safety'
-      - name: TEMPORARY disk encryption reading by account type
-        if: always() && runner.os == 'Windows' && matrix.node == '24'
-        run: powershell -NoProfile -ExecutionPolicy Bypass -File scripts/tmp-bitlocker-probe.ps1
+        # Known gap: the shell's disk-encryption reading comes back empty for any account without
+        # full admin rights in this background sign-in (a throwaway admin, filtered by UAC, too), and
+        # also over ssh on a real laptop. It can't be tested here; the report then says plainly that
+        # it could not tell.
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File scripts/ci-standard-user.ps1 -Commands 'check|disk|files downloads|startup|safety' -KnownGaps 'disk encryption'

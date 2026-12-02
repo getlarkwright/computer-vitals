@@ -5,8 +5,11 @@
 # missing ("could not ...", "did not answer") that the admin run had.
 # The account only ever exists on the runner, which is thrown away after the job.
 #
-#   powershell -NoProfile -ExecutionPolicy Bypass -File scripts/ci-standard-user.ps1 -Commands 'check|disk'
-param([Parameter(Mandatory = $true)][string]$Commands)
+#   powershell -NoProfile -ExecutionPolicy Bypass -File scripts/ci-standard-user.ps1 -Commands 'check|disk' [-KnownGaps 'pattern|pattern']
+#
+# KnownGaps: readings that are known to be missing in this background sign-in for a reason that is
+# not the account's rights (see the comment where the CI step passes them). They are reported, not failed.
+param([Parameter(Mandatory = $true)][string]$Commands, [string]$KnownGaps = '')
 $ErrorActionPreference = 'Stop'
 
 $user = 'cistandard'
@@ -61,7 +64,11 @@ foreach ($c in ($Commands -split '\|')) {
   if ($std.code -ne 0) { $bad += ($c + ': exit code ' + $std.code) }
   if ($std.err -match '(?m)^\s+at |Error:') { $bad += ($c + ': printed an error') }
   $a = Gaps $admin
-  foreach ($x in (Gaps $std.out)) { if ($a -notcontains $x) { $bad += ($c + ': only the standard user got: ' + $x) } }
+  foreach ($x in (Gaps $std.out)) {
+    if ($a -contains $x) { continue }
+    if ($KnownGaps -and $x -match $KnownGaps) { Write-Output ('::notice::' + $c + ': known gap in this sign-in, not counted: ' + $x); continue }
+    $bad += ($c + ': only the standard user got: ' + $x)
+  }
 }
 Write-Output ''
 if ($bad.Count) { foreach ($b in $bad) { Write-Output ('::error::' + $b) }; exit 1 }
