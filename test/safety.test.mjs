@@ -12,6 +12,16 @@ const winJson = () => JSON.parse(fx("win-safety.json"));
 const win = (over = {}) => normalizeWinSafety({ ...winJson(), ...over }, { today: TODAY });
 const texts = (f, level) => assess(f).findings.filter((x) => !level || x.level === level).map((x) => x.text).join(" | ");
 
+test("Windows: when WMI does not answer, the settings it can still read are kept and the gap is said", () => {
+  const f = win({ wmi: false, firewallProducts: null, antivirus: null, defender: null, lastUpdate: null, sharedFolders: null, networkCategory: null, laptop: null });
+  assert.equal(f.wmiRefused, true);
+  const all = texts(f);
+  assert.match(all, /The firewall is on/, "read from the registry, no WMI needed");
+  assert.match(all, /Windows did not answer some of my questions \(its management service, WMI/);
+  assert.equal(win().wmiRefused, false);
+  assert.ok(!/Windows did not answer/.test(texts(win())));
+});
+
 test("Windows Security Center state numbers (real values from a laptop)", () => {
   assert.deepEqual(productState(397568), { on: true, upToDate: true }, "Windows Defender, running");
   assert.deepEqual(productState(3424256), { on: false, upToDate: true }, "an expired third-party trial");

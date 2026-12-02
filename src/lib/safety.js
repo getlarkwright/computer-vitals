@@ -77,7 +77,7 @@ const HOME_EDITION = /^(Core|CoreN|CoreSingleLanguage|CoreCountrySpecific|Profes
 /** The JSON from src/win/safety.ps1 -> facts in the shape assess() takes. */
 export function normalizeWinSafety(j, { support = SUPPORT, today = iso(Date.now()) } = {}) {
   if (!j) return null;
-  const f = { platform: "win32", today, laptop: j.laptop === null || j.laptop === undefined ? null : Boolean(j.laptop) };
+  const f = { platform: "win32", today, laptop: j.laptop === null || j.laptop === undefined ? null : Boolean(j.laptop), wmiRefused: j.wmi === false };
   const build = Number(j.version?.build);
   const isServer = /server/i.test(j.version?.type || "");
   const major = Number.isFinite(build) ? (build >= 22000 ? 11 : 10) : null;
@@ -412,6 +412,8 @@ export function assess(f, { support = SUPPORT } = {}) {
   if (f.remote?.length) {
     for (const r of f.remote) add("note", "remote", `${r.what} is turned on. That lets other devices on your network try to connect to this computer. Fine if you use it; if not, turn it off (${r.off}).`);
   } else if (f.remoteKnown) add("ok", "remote", "No remote-access features are turned on.");
+
+  if (f.wmiRefused) add("note", "check", "Windows did not answer some of my questions (its management service, WMI, refused or is not working), so this check is less complete than usual. Restarting the computer usually fixes this.");
 
   return { findings, steps, asOf };
 }
