@@ -268,6 +268,15 @@ async function macFacts() {
 const POWER_SAVER_SCHEME = "a1841308-3541-4fab-bc81-f71556f20b4a";
 const EFFICIENCY_OVERLAY = "961cc777-2547-4f9d-8174-7d86181b8a7a";
 
+/**
+ * Memory as Windows itself counts it (GlobalMemoryStatusEx, which Node reads): total and available.
+ * It needs no WMI, so it is there when WMI refuses or is broken. Windows only: on a Mac, "free" is
+ * far below what is really available.
+ */
+export function winMemoryFallback(total = os.totalmem(), available = os.freemem()) {
+  return { total, available, swapTotal: null, swapUsed: null, waitPct: null, pressure: null, commitPct: null };
+}
+
 /** The JSON from src/win/computer.ps1 -> the same shape the other systems produce. */
 export function normalizeWinComputer(j, systemDrive = process.env.SystemDrive || "C:") {
   if (!j) return null;
@@ -316,11 +325,14 @@ export function normalizeWinComputer(j, systemDrive = process.env.SystemDrive ||
       efficiencyMode: overlay ? String(overlay).toLowerCase() === EFFICIENCY_OVERLAY : null,
     },
     thermal: { speedLimit: null, throttledNow: null },
+    wmiRefused: j.wmi === false,
   };
 }
 
 async function winFacts() {
-  return normalizeWinComputer(await runWinScript("computer"));
+  const f = normalizeWinComputer(await runWinScript("computer"));
+  if (f && !f.memory) f.memory = winMemoryFallback();
+  return f;
 }
 
 // ---------- everything ------------------------------------------------------------------------
@@ -329,7 +341,7 @@ export async function gatherComputer() {
   const t0 = performance.now();
   const specific = PLATFORM === "linux" ? linuxFacts() : PLATFORM === "darwin" ? macFacts() : PLATFORM === "win32" ? winFacts() : Promise.resolve(null);
   const [cpu, f, startup] = await Promise.all([sampleCpu(), specific.catch(() => null), gatherStartup().catch(() => null)]);
-  const facts = f || { osName: PLATFORM, procs: [], memory: null, drive: driveSpace(os.homedir()) || {}, restart: { pending: null }, battery: { present: false }, power: {}, thermal: {} };
+  const facts = f || { osName: PLATFORM, procs: [], memory: PLATFORM === "win32" ? winMemoryFallback() : null, drive: driveSpace(os.homedir()) || {}, restart: { pending: null }, battery: { present: false }, power: {}, thermal: {} };
   const { procs, ...rest } = facts;
   return {
     platform: PLATFORM,

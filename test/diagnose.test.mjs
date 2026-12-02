@@ -6,7 +6,7 @@ import fs from "node:fs";
 import { diagnose, memoryState, diskState, LIMITS } from "../src/lib/diagnose.js";
 import { renderComputer } from "../src/lib/report.js";
 import { groupApps, identify, macAppName, topBy } from "../src/lib/apps.js";
-import { normalizeWinComputer } from "../src/lib/gather.js";
+import { normalizeWinComputer, winMemoryFallback } from "../src/lib/gather.js";
 import { parsePs } from "../src/lib/parse.js";
 import { memSize, diskSize } from "../src/lib/units.js";
 
@@ -269,6 +269,42 @@ test("Windows facts from the script's JSON (real shape from a Windows 11 laptop)
   assert.equal(bad.memory.commitPct, 97);
   assert.deepEqual(bad.procs, []);
   assert.equal(normalizeWinComputer(null), null);
+});
+
+test("when Windows refuses WMI: memory from Windows itself, and a plain note instead of a guess", () => {
+  // Real case (12-02): a non-admin network sign-in got "Access denied" for every WMI question.
+  const f = normalizeWinComputer({ wmi: false, os: null, disks: null, drives: null, procs: null, restartUpdate: false, restartServicing: false, fastStartup: 1, battery: null, power: null, energySaver: null }, "C:");
+  assert.equal(f.wmiRefused, true);
+  assert.equal(f.memory, null, "the script had no memory reading");
+  assert.deepEqual(f.restart, { pending: false, fastStartup: true }, "the readings that need no WMI survive");
+  assert.deepEqual(winMemoryFallback(16 * GB, 6 * GB), { total: 16 * GB, available: 6 * GB, swapTotal: null, swapUsed: null, waitPct: null, pressure: null, commitPct: null });
+  const d = diagnose(healthy({ memory: winMemoryFallback(16 * GB, 6 * GB), wmiRefused: true, incomplete: true }));
+  const text = d.findings.map((x) => x.text).join(" | ");
+  assert.match(text, /Memory is fine: 6 GB of 16 GB is available/);
+  assert.match(text, /Windows did not answer some of my questions \(its management service, WMI/);
+  assert.ok(!/Some readings were not available/.test(text), "one note, not two");
+  assert.equal(normalizeWinComputer(JSON.parse(fx("win-computer.json")), "C:").wmiRefused, false, "older output without the field");
+});
+
+test("every WMI question in the Windows scripts is skipped when WMI does not answer", () => {
+  for (const name of ["computer", "safety"]) {
+    const src = fs.readFileSync(new URL(`../src/win/${name}.ps1`, import.meta.url), "utf8");
+    assert.match(src, /\$cim = \$true\ntry \{ \$null = Get-CimInstance -ClassName Win32_OperatingSystem -Property Caption \} catch \{ \$cim = \$false \}/);
+    // Split into top-level statements and check each one that asks WMI.
+    const statements = [];
+    let depth = 0, cur = "";
+    for (const line of src.split("\n")) {
+      cur += line + "\n";
+      depth += (line.match(/\{/g) || []).length - (line.match(/\}/g) || []).length;
+      if (depth === 0) { if (cur.trim()) statements.push(cur.trim()); cur = ""; }
+    }
+    const asking = statements.filter((st) => /Get-CimInstance/.test(st) && !st.startsWith("#"));
+    assert.ok(asking.length >= 7, `${name}: found ${asking.length}`);
+    for (const st of asking) {
+      const ok = st.startsWith("CimStep ") || st.startsWith("if ($cim)") || st.startsWith("try { $null = Get-CimInstance -ClassName Win32_OperatingSystem");
+      assert.ok(ok, `${name}.ps1: a WMI question outside CimStep: ${st.slice(0, 80)}`);
+    }
+  }
 });
 
 test("sizes are shown the way each system shows them", () => {

@@ -195,7 +195,8 @@ export function diagnose(f) {
   if (worn) add("warning", "battery", `The battery is worn${b.healthPct !== null && b.healthPct !== undefined ? `: it holds about ${b.healthPct}% of what it did when new` : ""}${b.cycles ? ` (${b.cycles} charge cycles)` : ""}.`);
   else if (b.present && b.healthPct !== null && b.healthPct !== undefined) add("ok", "battery", `The battery is in good shape: about ${b.healthPct}% of its original capacity${b.cycles ? `, ${b.cycles} charge cycles` : ""}.`);
 
-  if (f.incomplete) add("note", "check", "Some readings were not available on this computer, so this check is less complete than usual.");
+  if (f.wmiRefused) add("note", "check", "Windows did not answer some of my questions (its management service, WMI, refused or is not working), so this check is less complete than usual. Restarting the computer usually fixes this.");
+  else if (f.incomplete) add("note", "check", "Some readings were not available on this computer, so this check is less complete than usual.");
 
   // ---- the verdict: the first of these that applies ----
   let verdict;

@@ -6,26 +6,33 @@ $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 $r = @{}
 function Step([string]$name, [scriptblock]$block) { try { $script:r[$name] = & $block } catch { $script:r[$name] = $null } }
+# When WMI refuses or is broken, every WMI question takes seconds to fail, and enough of them run
+# past the time limit, which loses the readings that do work. So ask once, and if WMI does not
+# answer, skip the WMI questions (CimStep) and keep the rest.
+$cim = $true
+try { $null = Get-CimInstance -ClassName Win32_OperatingSystem -Property Caption } catch { $cim = $false }
+$r['wmi'] = $cim
+function CimStep([string]$name, [scriptblock]$block) { if ($script:cim) { Step $name $block } else { $script:r[$name] = $null } }
 
 # Two readings of every program's processor time, about 1.5 seconds apart. The gap is filled
 # with the other questions below.
 $pq = 'SELECT Name,IDProcess,PercentProcessorTime,Timestamp_Sys100NS,WorkingSetPrivate FROM Win32_PerfRawData_PerfProc_Process'
 $dq = 'SELECT Name,PercentIdleTime,Timestamp_Sys100NS FROM Win32_PerfRawData_PerfDisk_PhysicalDisk'
 $p1 = @(); $d1 = @()
-try { $p1 = @(Get-CimInstance -Query $pq) } catch { }
-try { $d1 = @(Get-CimInstance -Query $dq) } catch { }
+if ($cim) { try { $p1 = @(Get-CimInstance -Query $pq) } catch { } }
+if ($cim) { try { $d1 = @(Get-CimInstance -Query $dq) } catch { } }
 $clock = [Diagnostics.Stopwatch]::StartNew()
 
-Step 'os' {
+CimStep 'os' {
   $o = Get-CimInstance Win32_OperatingSystem
   @{ caption = [string]$o.Caption; build = [string]$o.BuildNumber; totalKb = [double]$o.TotalVisibleMemorySize; freeKb = [double]$o.FreePhysicalMemory; commitLimitKb = [double]$o.TotalVirtualMemorySize; commitFreeKb = [double]$o.FreeVirtualMemory; boot = $o.LastBootUpTime.ToUniversalTime().ToString('o') }
 }
-Step 'model' { [string](Get-CimInstance Win32_ComputerSystem).Model }
-Step 'disks' {
+CimStep 'model' { [string](Get-CimInstance Win32_ComputerSystem).Model }
+CimStep 'disks' {
   @(Get-CimInstance -Namespace root/Microsoft/Windows/Storage -ClassName MSFT_PhysicalDisk | ForEach-Object { @{ id = [string]$_.DeviceId; media = [int]$_.MediaType; health = [int]$_.HealthStatus; bus = [int]$_.BusType } })
 }
-Step 'drives' { @(Get-CimInstance Win32_DiskDrive | ForEach-Object { @{ index = [int]$_.Index; status = [string]$_.Status } }) }
-Step 'sysDisk' {
+CimStep 'drives' { @(Get-CimInstance Win32_DiskDrive | ForEach-Object { @{ index = [int]$_.Index; status = [string]$_.Status } }) }
+CimStep 'sysDisk' {
   $ld = Get-CimInstance Win32_LogicalDisk -Filter ('DeviceID=''' + $env:SystemDrive + '''')
   $p = Get-CimAssociatedInstance -InputObject $ld -ResultClassName Win32_DiskPartition | Select-Object -First 1
   [int]$p.DiskIndex
@@ -33,7 +40,7 @@ Step 'sysDisk' {
 Step 'restartUpdate' { Test-Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsUpdate\Auto Update\RebootRequired' }
 Step 'restartServicing' { Test-Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Component Based Servicing\RebootPending' }
 Step 'fastStartup' { [int](Get-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Power').HiberbootEnabled }
-Step 'battery' {
+CimStep 'battery' {
   $b = Get-CimInstance Win32_Battery | Select-Object -First 1
   if ($null -eq $b) { return @{ present = $false } }
   $out = @{ present = $true; percent = [int]$b.EstimatedChargeRemaining; status = [int]$b.BatteryStatus }
@@ -54,7 +61,7 @@ Step 'energySaver' {
 $wait = 1500 - $clock.ElapsedMilliseconds
 if ($wait -gt 0) { Start-Sleep -Milliseconds $wait }
 
-Step 'procs' {
+CimStep 'procs' {
   $p2 = @(Get-CimInstance -Query $pq)
   $prev = @{}
   foreach ($p in $p1) { $prev[[string]$p.IDProcess + '|' + $p.Name] = $p }
@@ -69,7 +76,7 @@ Step 'procs' {
     @{ n = [string]$p.Name; c = $c; m = [double]$p.WorkingSetPrivate }
   })
 }
-Step 'diskBusy' {
+CimStep 'diskBusy' {
   $d2 = @(Get-CimInstance -Query $dq)
   $want = '* ' + $env:SystemDrive + '*'
   $a = $d1 | Where-Object { $_.Name -like $want } | Select-Object -First 1
