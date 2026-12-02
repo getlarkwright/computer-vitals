@@ -39,3 +39,6 @@ jobs:
       - name: The same commands as a standard (non-admin) Windows user
         if: runner.os == 'Windows' && matrix.node == '24'
         run: powershell -NoProfile -ExecutionPolicy Bypass -File scripts/ci-standard-user.ps1 -Commands 'check|disk|files downloads|startup|safety'
+      - name: TEMPORARY disk encryption reading by account type
+        if: always() && runner.os == 'Windows' && matrix.node == '24'
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File scripts/tmp-bitlocker-probe.ps1

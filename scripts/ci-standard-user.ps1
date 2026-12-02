@@ -36,7 +36,8 @@ function AsUser([string]$file, [string[]]$arguments) {
   $o = Join-Path $out ('run' + $script:n + '.out.txt')
   $e = Join-Path $out ('run' + $script:n + '.err.txt')
   $p = Start-Process -FilePath $file -ArgumentList $arguments -Credential $cred -LoadUserProfile -WorkingDirectory $here -RedirectStandardOutput $o -RedirectStandardError $e -Wait -PassThru
-  [pscustomobject]@{ code = $p.ExitCode; out = [string](Get-Content -Raw $o); err = [string](Get-Content -Raw $e) }
+  # An empty file reads as null; "$()" makes it an empty string.
+  [pscustomobject]@{ code = $p.ExitCode; out = "$(Get-Content -Raw $o)"; err = "$(Get-Content -Raw $e)" }
 }
 
 # Show that this really is a standard user with an interactive sign-in.

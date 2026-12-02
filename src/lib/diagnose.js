@@ -156,8 +156,9 @@ export function diagnose(f) {
   } else add("note", "disk", "I could not read the free space on the system drive.");
   const isHdd = d.kind === "hdd" && !d.virtual;
   if (isHdd) add("warning", "drive", "This computer runs from a spinning hard drive. Those are far slower than the solid-state drives (SSDs) in computers today, and are the most common reason an older computer feels slow at everything.");
-  else if (d.kind === "ssd" && d.health !== "failing" && d.health !== "warn") add("ok", "drive", `The system drive is a solid-state drive (SSD)${d.health === "ok" ? " and reports good health" : ""}.`);
-  else if (d.health === "ok") add("ok", "drive", "The system drive reports good health.");
+  // In a virtual machine the "drive" is a file the host provides, so its type and health say nothing.
+  else if (!d.virtual && d.kind === "ssd" && d.health !== "failing" && d.health !== "warn") add("ok", "drive", `The system drive is a solid-state drive (SSD)${d.health === "ok" ? " and reports good health" : ""}.`);
+  else if (!d.virtual && d.health === "ok") add("ok", "drive", "The system drive reports good health.");
   if (d.virtual) add("note", "drive", "This is a virtual machine, so the drive type, drive health and temperature cannot be read from inside it.");
   const diskBusy = d.busyPct !== null && d.busyPct !== undefined && d.busyPct >= LIMITS.diskBusyPct;
   if (diskBusy) add("problem", "diskbusy", `The disk was working flat out during the check (${Math.round(d.busyPct)}% busy). While that goes on, everything that needs the disk has to wait.`);

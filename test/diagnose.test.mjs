@@ -168,6 +168,10 @@ test("disk flat out, battery-saving mode, and a spinning hard drive", () => {
   const vm = diagnose(healthy({ drive: { ...healthy().drive, kind: null, health: null, virtual: true } }));
   assert.equal(vm.verdict.code, "healthy");
   assert.ok(vm.findings.some((x) => /virtual machine/.test(x.text)));
+  // Seen on GitHub's Windows runner: the host reports its virtual disk as a healthy SSD. Saying so
+  // right after "cannot be read" contradicts the note.
+  const vmSsd = diagnose(healthy({ drive: { ...healthy().drive, kind: "ssd", health: "ok", virtual: true } }));
+  assert.ok(!vmSsd.findings.some((x) => /solid-state|reports good health/.test(x.text)), JSON.stringify(vmSsd.findings));
   // Busy and spinning: the SSD advice comes along.
   assert.ok(diagnose(healthy({ drive: { ...healthy().drive, kind: "hdd", busyPct: 100 } })).steps.some((s) => /SSD/.test(s)));
 });
