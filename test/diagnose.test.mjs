@@ -288,7 +288,7 @@ test("when Windows refuses WMI: memory from Windows itself, and a plain note ins
 
 test("every WMI question in the Windows scripts is skipped when WMI does not answer", () => {
   for (const name of ["computer", "safety"]) {
-    const src = fs.readFileSync(new URL(`../src/win/${name}.ps1`, import.meta.url), "utf8");
+    const src = fs.readFileSync(new URL(`../src/win/${name}.ps1`, import.meta.url), "utf8").replace(/\r\n/g, "\n"); // Windows checkouts have CRLF
     assert.match(src, /\$cim = \$true\ntry \{ \$null = Get-CimInstance -ClassName Win32_OperatingSystem -Property Caption \} catch \{ \$cim = \$false \}/);
     // Split into top-level statements and check each one that asks WMI.
     const statements = [];
