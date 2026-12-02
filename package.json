@@ -1,6 +1,6 @@
 {
   "name": "computer-vitals",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Ask your AI why your computer is slow, what is filling the disk, and whether the computer is safe. Read-only checks on your own computer, explained in plain words. No admin rights, no telemetry, nothing sent to the internet.",
   "license": "MIT",
   "author": "Larkwright LLC",

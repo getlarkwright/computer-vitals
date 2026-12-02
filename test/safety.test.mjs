@@ -165,7 +165,7 @@ test("the safety report: a summary, the findings in order of importance, and wha
   assert.match(text, /^Computer Vitals: safety check \(Windows 11 25H2\)\n\nSummary: 1 worth fixing, 4 to know about, 5 fine\./);
   assert.ok(text.indexOf("[warning]") < text.indexOf("[note]") && text.indexOf("[note]") < text.indexOf("[ok]"));
   assert.match(text, /It is not a virus scan: it does not look inside files, and it cannot tell whether this computer is already infected\./);
-  assert.match(text, /as of 2026-12-01\.$/);
+  assert.ok(text.endsWith(`as of ${SUPPORT.asOf}.`), "the date the support facts were checked");
   assert.match(renderSafety({ platform: "win32", failed: true, osName: "Windows" }), /could not read this computer's security settings/);
   assert.ok(!text.includes("—"));
 });

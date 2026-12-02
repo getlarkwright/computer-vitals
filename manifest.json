@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "computer-vitals",
   "display_name": "Computer Vitals",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Ask why your computer is slow, what is filling the disk, and whether it is safe. Read-only checks, explained in plain words.",
   "long_description": "Ask Claude \"why is my computer slow?\" and get a real answer. Computer Vitals takes a few quick, read-only readings on your own computer and says what is holding it back: a disk that is nearly full or failing, memory that has run out, one program hogging the processor, background work such as a virus scan or an update, heat, a battery-saving mode, an overdue restart, or too many programs starting by themselves. Then it says what to do about it.\n\nIt can also show what is using your disk space, list what starts with the computer, and check the basic safety settings: firewall, disk encryption, whether this version of Windows or macOS still gets security updates, antivirus, backup and remote access.\n\nIt changes no settings, deletes nothing, needs no admin password, sends no telemetry and contacts nothing on the internet. File names are shared only when you ask for the biggest files in one folder.",
   "author": {

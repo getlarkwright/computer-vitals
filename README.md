@@ -60,7 +60,7 @@ whoever helps you with the computer.
 
 ## Install
 
-**Claude Desktop, the easy way:** download `computer-vitals-0.1.0.mcpb` from the
+**Claude Desktop, the easy way:** download `computer-vitals-0.1.1.mcpb` from the
 [latest release](https://github.com/getlarkwright/computer-vitals/releases/latest) and open it. Nothing
 else to install.
 
@@ -69,7 +69,7 @@ For everything else you need [Node.js](https://nodejs.org) 20 or newer.
 **Claude Code**
 
 ```bash
-claude mcp add computer-vitals -- npx -y computer-vitals@0.1.0
+claude mcp add computer-vitals -- npx -y computer-vitals@0.1.1
 ```
 
 **Cursor, VS Code and other MCP apps**: add this to the app's MCP settings:
@@ -79,7 +79,7 @@ claude mcp add computer-vitals -- npx -y computer-vitals@0.1.0
   "mcpServers": {
     "computer-vitals": {
       "command": "npx",
-      "args": ["-y", "computer-vitals@0.1.0"]
+      "args": ["-y", "computer-vitals@0.1.1"]
     }
   }
 }
@@ -88,11 +88,11 @@ claude mcp add computer-vitals -- npx -y computer-vitals@0.1.0
 **Without an AI app**, in a terminal:
 
 ```bash
-npx -y computer-vitals@0.1.0 check            # why is this computer slow? about 5 seconds
-npx -y computer-vitals@0.1.0 disk             # what is using the disk space? up to 20 seconds
-npx -y computer-vitals@0.1.0 files downloads  # the biggest files in one standard folder
-npx -y computer-vitals@0.1.0 startup          # what starts with the computer?
-npx -y computer-vitals@0.1.0 safety           # is this computer safe?
+npx -y computer-vitals@0.1.1 check            # why is this computer slow? about 5 seconds
+npx -y computer-vitals@0.1.1 disk             # what is using the disk space? up to 20 seconds
+npx -y computer-vitals@0.1.1 files downloads  # the biggest files in one standard folder
+npx -y computer-vitals@0.1.1 startup          # what starts with the computer?
+npx -y computer-vitals@0.1.1 safety           # is this computer safe?
 ```
 
 ## The five tools
